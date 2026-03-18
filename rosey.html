@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Get Well Soon, Rosey 🌹</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --rose: #c8415a;
+    --rose-light: #e8849a;
+    --rose-pale: #fce8ed;
+    --gold: #c9953a;
+    --gold-light: #e8c97a;
+    --sand: #f5ede0;
+    --deep: #1a0a0f;
+    --text: #3a1525;
+    --cream: #fdf6ee;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ── FLOATING PETALS ── */
+  .petal-field {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .petal {
+    position: absolute;
+    top: -60px;
+    font-size: clamp(14px, 3vw, 22px);
+    animation: fall linear infinite;
+    opacity: 0.7;
+  }
+
+  @keyframes fall {
+    0%   { transform: translateY(-60px) rotate(0deg) translateX(0px); opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.5; }
+    100% { transform: translateY(110vh) rotate(720deg) translateX(60px); opacity: 0; }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(200,65,90,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 80% at 100% 100%, rgba(201,149,58,0.10) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 0% 60%, rgba(200,65,90,0.08) 0%, transparent 60%),
+      var(--cream);
+    z-index: -1;
+  }
+
+  /* Decorative arch */
+  .hero-arch {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: min(340px, 95vw);
+    height: min(340px, 95vw);
+    border-radius: 50%;
+    border: 1px solid rgba(200,65,90,0.15);
+    z-index: -1;
+  }
+  .hero-arch::after {
+    content: '';
+    position: absolute;
+    inset: 18px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,149,58,0.12);
+  }
+
+  /* Ornamental top line */
+  .ornament {
+    font-size: 1.4rem;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    opacity: 0.8;
+    margin-bottom: 1.2rem;
+    animation: fadeUp 1s 0.3s both;
+  }
+
+  .hero-greeting {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.6rem, 10vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--rose);
+    animation: fadeUp 1s 0.5s both;
+    position: relative;
+  }
+
+  .hero-greeting em {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+    font-size: 0.85em;
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 3.5vw, 1.35rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text);
+    opacity: 0.75;
+    margin-top: 1rem;
+    letter-spacing: 0.04em;
+    animation: fadeUp 1s 0.7s both;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--rose);
+    opacity: 0.6;
+    animation: fadeUp 1s 1.2s both;
+  }
+  .scroll-hint span { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; }
+  .scroll-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--rose);
+    animation: bounce 1.6s ease-in-out infinite;
+  }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+
+  /* ── SECTION BASE ── */
+  section {
+    position: relative;
+    padding: clamp(3rem, 8vw, 6rem) clamp(1.2rem, 6vw, 3rem);
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    opacity: 0.9;
+  }
+
+  /* ── MESSAGE SECTION ── */
+  .message-section {
+    text-align: center;
+  }
+
+  .message-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.8rem, 6vw, 3rem);
+    color: var(--rose);
+    line-height: 1.2;
+    margin-bottom: 1.8rem;
+  }
+
+  .message-body {
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    line-height: 1.85;
+    color: var(--text);
+    opacity: 0.9;
+  }
+
+  .message-body p + p { margin-top: 1.2rem; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 auto;
+    max-width: 300px;
+    opacity: 0.4;
+  }
+  .divider-line { flex: 1; height: 1px; background: var(--rose); }
+  .divider-icon { color: var(--rose); font-size: 1.1rem; }
+
+  /* ── WISHES GRID ── */
+  .wishes-section { text-align: center; }
+
+  .wishes-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.6rem, 5.5vw, 2.6rem);
+    color: var(--deep);
+    margin-bottom: 2rem;
+  }
+
+  .wishes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  @media (max-width: 400px) {
+    .wishes-grid { grid-template-columns: 1fr; }
+  }
+
+  .wish-card {
+    background: white;
+    border: 1px solid rgba(200,65,90,0.12);
+    border-radius: 20px;
+    padding: 1.4rem 1rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(200,65,90,0.06);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    opacity: 0;
+    animation: cardReveal 0.6s ease forwards;
+  }
+
+  .wish-card:nth-child(1) { animation-delay: 0.1s; }
+  .wish-card:nth-child(2) { animation-delay: 0.2s; }
+  .wish-card:nth-child(3) { animation-delay: 0.3s; }
+  .wish-card:nth-child(4) { animation-delay: 0.4s; }
+
+  @keyframes cardReveal {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .wish-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+    border-radius: 20px 20px 0 0;
+  }
+
+  .wish-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 36px rgba(200,65,90,0.14);
+  }
+
+  .wish-icon { font-size: 1.8rem; margin-bottom: 0.6rem; display: block; }
+  .wish-text {
+    font-size: 0.95rem;
+    color: var(--text);
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  /* ── GULF SECTION ── */
+  .gulf-section {
+    text-align: center;
+    padding-top: 1rem;
+  }
+
+  .gulf-bg {
+    background: linear-gradient(135deg, rgba(200,65,90,0.06) 0%, rgba(201,149,58,0.08) 100%);
+    border-radius: 28px;
+    padding: 2.4rem 1.6rem;
+    border: 1px solid rgba(201,149,58,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gulf-bg::before {
+    content: '🌙';
+    position: absolute;
+    top: 1rem; right: 1.2rem;
+    font-size: 1.8rem;
+    opacity: 0.3;
+  }
+
+  .gulf-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.4rem, 5vw, 2rem);
+    color: var(--rose);
+    margin-bottom: 1rem;
+  }
+
+  .gulf-arabic {
+    font-size: clamp(1.6rem, 6vw, 2.6rem);
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+  }
+
+  .gulf-translation {
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text);
+    opacity: 0.55;
+    margin-bottom: 1.2rem;
+  }
+
+  .gulf-text {
+    font-size: clamp(0.95rem, 3vw, 1.1rem);
+    line-height: 1.8;
+    color: var(--text);
+    opacity: 0.85;
+  }
+
+  /* ── CLOSING ── */
+  .closing-section { text-align: center; padding-bottom: 4rem; }
+
+  .closing-rose {
+    font-size: clamp(3rem, 14vw, 6rem);
+    display: block;
+    animation: rosePulse 2.5s ease-in-out infinite;
+    margin-bottom: 1rem;
+  }
+
+  @keyframes rosePulse {
+    0%,100% { transform: scale(1) rotate(-3deg); }
+    50% { transform: scale(1.1) rotate(3deg); }
+  }
+
+  .closing-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 8vw, 4rem);
+    color: var(--rose);
+    font-style: italic;
+  }
+
+  .closing-tagline {
+    font-size: clamp(0.95rem, 3vw, 1.15rem);
+    color: var(--text);
+    opacity: 0.65;
+    margin-top: 0.8rem;
+    font-style: italic;
+    letter-spacing: 0.03em;
+  }
+
+  .from-tag {
+    margin-top: 2rem;
+    display: inline-block;
+    padding: 0.6rem 1.4rem;
+    border: 1px solid rgba(200,65,90,0.25);
+    border-radius: 50px;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    color: var(--rose);
+    background: rgba(200,65,90,0.04);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── SEPARATOR SECTION ── */
+  .sep {
+    padding: 1.2rem 0;
+    text-align: center;
+    font-size: 1.5rem;
+    opacity: 0.3;
+    letter-spacing: 0.4em;
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating petals -->
+<div class="petal-field" id="petals"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-arch"></div>
+
+  <p class="ornament">✦ &nbsp; ✦ &nbsp; ✦</p>
+  <h1 class="hero-greeting">
+    Get Well Soon,<br>
+    <em>Rosey</em>
+  </h1>
+  <p class="hero-sub">A little message carried on rose petals,<br>all the way to you 🌹</p>
+
+  <div class="scroll-hint">
+    <span>scroll</span>
+    <div class="scroll-dot"></div>
+  </div>
+</div>
+
+<!-- MESSAGE -->
+<section class="message-section reveal">
+  <p class="section-label">From the heart</p>
+  <h2 class="message-title">You are missed, loved,<br>and thought of every day</h2>
+  <div class="message-body">
+    <p>Hey Rosey — your twin misses you more than words can hold. Right now, while you rest and heal, just know that every warm breeze in the Gulf carries a little piece of care from this side of the world.</p>
+    <p>You are the kind of person who lights up rooms without even trying. The world needs that light back — so please, take your time, rest fully, and come back stronger than ever.</p>
+    <p>Your smile is irreplaceable. Your laughter is irreplaceable. <em>You</em> are irreplaceable.</p>
+  </div>
+</section>
+
+<div class="sep">· · ·</div>
+
+<!-- WISHES -->
+<section class="wishes-section reveal">
+  <p class="section-label">Sending you</p>
+  <h2 class="wishes-title">Four Gentle Wishes</h2>
+  <div class="wishes-grid">
+    <div class="wish-card">
+      <span class="wish-icon">☀️</span>
+      <p class="wish-text">Warm mornings and easy, peaceful days ahead</p>
+    </div>
+    <div class="wish-card">
+      <span class="wish-icon">💧</span>
+      <p class="wish-text">Rest as deep and soft as a desert night</p>
+    </div>
+    <div class="wish-card">
+      <span class="wish-icon">🌸</span>
+      <p class="wish-text">Healing that blooms gently, like a rose after rain</p>
+    </div>
+    <div class="wish-card">
+      <span class="wish-icon">✨</span>
+      <p class="wish-text">A swift return to all the joy that awaits you</p>
+    </div>
+  </div>
+</section>
+
+<div class="sep">· · ·</div>
+
+<!-- GULF SECTION -->
+<section class="gulf-section reveal">
+  <div class="gulf-bg">
+    <p class="section-label">A wish in your tongue</p>
+    <p class="gulf-arabic">شفاكِ الله</p>
+    <p class="gulf-translation">May Allah grant you healing</p>
+    <h3 class="gulf-title">For a daughter of the Gulf</h3>
+    <p class="gulf-text">
+      From the warm shores of the Arabian Sea to wherever you are resting right now — the golden sun, the call to prayer at dusk, the scent of oud and jasmine — all of it whispers the same thing:<br><br>
+      <strong>Get well soon, habibti.</strong> The Gulf is waiting for your light to return. 🌙
+    </p>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing-section reveal">
+  <span class="closing-rose">🌹</span>
+  <h2 class="closing-name">Rosey</h2>
+  <p class="closing-tagline">May every day bring you closer to full bloom again</p>
+  <div class="from-tag">With all the love — your twin 💛</div>
+</section>
+
+<script>
+  // ── PETALS ──
+  const emojis = ['🌸', '🌺', '🌹', '✿', '❀', '🌼'];
+  const field = document.getElementById('petals');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (6 + Math.random() * 10) + 's';
+    p.style.animationDelay = (Math.random() * 12) + 's';
+    p.style.fontSize = (12 + Math.random() * 18) + 'px';
+    field.appendChild(p);
+  }
+
+  // ── SCROLL REVEAL ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
